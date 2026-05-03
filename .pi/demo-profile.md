@@ -10,10 +10,12 @@ Investment lens:
 - Values product differentiation, developer/customer adoption, revenue quality, market expansion, and downside risks
 - Skeptical of unsupported TAM claims and vague AI narratives
 
-Preferred memo style:
-- Concise but evidence-rich
+Preferred demo artifact style:
+- Polished executive dashboard, dense but readable
+- Make Pi's search, fetch, parsing, charting, lane analysis, and synthesis work visible
+- Concise but evidence-rich investor analysis
 - Separate facts from inferences
-- Cite sources
-- Include red flags
-- Include open diligence questions
+- Cite sources and link originals for auditability
+- Include curated raw evidence excerpts, parsed facts, red flags, and open diligence questions
+- Embed the traditional memo as a section inside the visual artifact
 - End with a clear investment judgment

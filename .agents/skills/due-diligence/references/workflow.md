@@ -14,8 +14,8 @@ This workflow is designed for a live workshop where attendees can get value imme
 6. Use finance MCP tools lazily for filings, XBRL/company facts, market data, and macro context.
 7. Analyze each diligence lane.
 8. Render a chart when usable public data is available.
-9. Synthesize into the memo template.
-10. Attach red flags, open questions, next diligence requests, and source log.
+9. Synthesize into the HTML demo artifact template.
+10. Embed the memo, red flags, open questions, next diligence requests, and source log inside the page.
 11. Close with customization suggestions.
 
 ## Frictionless Input Policy
@@ -24,10 +24,10 @@ Use `pi-ask-user` for workshop-friendly preference questions when helpful:
 
 - Target company
 - Investor style
-- Memo format
+- Artifact format
 - Sector lens
 - Risk appetite
-- Memo depth
+- Artifact depth
 - Research emphasis
 
 For `examples/demo-cloudflare-dd.md`, use Cloudflare defaults and proceed without required answers. If the user skips or ignores optional questions, use `.pi/demo-profile.md`.
@@ -49,7 +49,7 @@ Missing private or external information belongs in `Open Questions` or `Next Dil
 
 - Company: Cloudflare
 - Ticker: `NET`
-- Memo type: standard investment memo
+- Output type: visual HTML due diligence artifact plus assets
 - Investor lens: growth-oriented technology investor
 - Sector lens: cloud infrastructure, cybersecurity, edge compute, developer platforms, AI infrastructure adjacency
 - Data policy: Internet-only

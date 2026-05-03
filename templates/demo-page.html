@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{company}} Due Diligence Artifact</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Artifact navigation">
+      <a href="#workbench">Pi Workbench</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#financials">Financials</a>
+      <a href="#lanes">Diligence Lanes</a>
+      <a href="#memo">Memo</a>
+      <a href="#sources">Sources</a>
+    </nav>
+
+    <section class="hero-grid">
+      <div>
+        <p class="eyebrow">Public-company diligence artifact</p>
+        <h1>{{company}} <span>{{ticker}}</span></h1>
+        <p class="thesis">{{one_line_thesis}}</p>
+      </div>
+      <div class="verdict-panel" aria-label="Investment verdict">
+        <div>
+          <span class="label">Recommendation</span>
+          <strong>{{recommendation}}</strong>
+        </div>
+        <div>
+          <span class="label">Confidence</span>
+          <strong>{{confidence}}</strong>
+        </div>
+        <div>
+          <span class="label">Generated</span>
+          <strong>{{timestamp}}</strong>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="kpi-strip" aria-label="Key diligence metrics">
+      <article>
+        <span>Revenue Growth</span>
+        <strong>{{revenue_growth}}</strong>
+        <small>{{revenue_growth_note}}</small>
+      </article>
+      <article>
+        <span>Margin Signal</span>
+        <strong>{{margin_signal}}</strong>
+        <small>{{margin_signal_note}}</small>
+      </article>
+      <article>
+        <span>Cash Flow</span>
+        <strong>{{cash_flow_signal}}</strong>
+        <small>{{cash_flow_note}}</small>
+      </article>
+      <article>
+        <span>Risk Load</span>
+        <strong>{{risk_load}}</strong>
+        <small>{{risk_load_note}}</small>
+      </article>
+    </section>
+
+    <section id="workbench" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Visible agent work</p>
+        <h2>Pi Workbench Timeline</h2>
+      </div>
+      <ol class="timeline">
+        <li><span>Profile</span><p>Loaded <code>.pi/demo-profile.md</code> and target assumptions.</p></li>
+        <li><span>Evidence Plan</span><p>Mapped market, product, financials, competition, and risk lanes.</p></li>
+        <li><span>Web Search</span><p>Collected public Internet evidence and source candidates.</p></li>
+        <li><span>SEC / MCP Pulls</span><p>Fetched filings, XBRL/company facts, market data, and macro context where available.</p></li>
+        <li><span>Parsing</span><p>Extracted facts, metrics, excerpts, source dates, and claim support.</p></li>
+        <li><span>Lane Analysis</span><p>Ran market, product, financials, competition, and risk synthesis.</p></li>
+        <li><span>Chart Rendering</span><p>Rendered <code>@walterra/pi-charts</code> outputs or local SVG/HTML fallbacks.</p></li>
+        <li><span>Synthesis</span><p>Combined lane outputs into final verdict, memo, red flags, and source log.</p></li>
+      </ol>
+    </section>
+
+    <section id="evidence" class="section split">
+      <div class="section-heading">
+        <p class="eyebrow">Audit trail</p>
+        <h2>Evidence Map</h2>
+      </div>
+      <div class="toolbar" role="group" aria-label="Evidence filters">
+        <button class="filter-button is-active" data-filter="all">All</button>
+        <button class="filter-button" data-filter="filing">Filings</button>
+        <button class="filter-button" data-filter="ir">Investor Relations</button>
+        <button class="filter-button" data-filter="product">Product</button>
+        <button class="filter-button" data-filter="market">Market</button>
+        <button class="filter-button" data-filter="risk">Risk</button>
+      </div>
+      <div class="evidence-grid">
+        <!-- Repeat `.source-card` for each curated source. Keep excerpts concise and link originals. -->
+        <article class="source-card" data-type="filing">
+          <div>
+            <span class="source-type">SEC filing</span>
+            <button class="toggle-card" aria-expanded="false">Details</button>
+          </div>
+          <h3>{{source_title}}</h3>
+          <p>{{source_quality_note}}</p>
+          <dl>
+            <dt>Freshness</dt><dd>{{source_freshness}}</dd>
+            <dt>Claims supported</dt><dd>{{claims_supported}}</dd>
+          </dl>
+          <div class="card-details">
+            <a href="{{source_url}}">Open original source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Raw to interpreted</p>
+        <h2>Evidence Cards</h2>
+      </div>
+      <div class="analysis-card-grid">
+        <article class="analysis-card">
+          <span class="source-type">{{evidence_source_type}}</span>
+          <blockquote>{{concise_source_excerpt_or_metric}}</blockquote>
+          <dl>
+            <dt>Parsed fact</dt><dd>{{parsed_fact}}</dd>
+            <dt>Pi interpretation</dt><dd>{{pi_interpretation}}</dd>
+            <dt>Citation</dt><dd><a href="{{citation_url}}">{{citation_label}}</a></dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="financials" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Numbers with context</p>
+        <h2>Financial Dashboard</h2>
+      </div>
+      <div class="chart-grid">
+        <figure class="chart-panel">
+          <figcaption>Revenue</figcaption>
+          <div class="chart-slot">{{revenue_chart}}</div>
+        </figure>
+        <figure class="chart-panel">
+          <figcaption>Margins / Free Cash Flow</figcaption>
+          <div class="chart-slot">{{margin_cash_flow_chart}}</div>
+        </figure>
+        <figure class="chart-panel">
+          <figcaption>Valuation / Market Context</figcaption>
+          <div class="chart-slot">{{valuation_chart}}</div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="lanes" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Diligence lanes</p>
+        <h2>Market, Product, Competition, Risk</h2>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Diligence lanes">
+          <button role="tab" aria-selected="true" data-tab="market">Market</button>
+          <button role="tab" aria-selected="false" data-tab="product">Product</button>
+          <button role="tab" aria-selected="false" data-tab="competition">Competition</button>
+          <button role="tab" aria-selected="false" data-tab="risk">Risk</button>
+        </div>
+        <article class="tab-panel is-active" data-panel="market">{{market_lane_summary}}</article>
+        <article class="tab-panel" data-panel="product">{{product_lane_summary}}</article>
+        <article class="tab-panel" data-panel="competition">{{competition_lane_summary}}</article>
+        <article class="tab-panel" data-panel="risk">{{risk_lane_summary}}</article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Investment risk</p>
+        <h2>Risk Heatmap And Red Flags</h2>
+      </div>
+      <div class="heatmap">{{risk_heatmap}}</div>
+      <div class="red-flags">{{red_flags_module}}</div>
+    </section>
+
+    <section id="memo" class="section memo">
+      <div class="section-heading">
+        <p class="eyebrow">Traditional deliverable</p>
+        <h2>Investment Memo</h2>
+      </div>
+      {{investment_memo_module}}
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Still unresolved</p>
+        <h2>Open Questions And Next Requests</h2>
+      </div>
+      {{open_questions_and_next_requests}}
+    </section>
+
+    <section id="sources" class="section source-log">
+      <div class="section-heading">
+        <p class="eyebrow">Appendix</p>
+        <h2>Source Log</h2>
+      </div>
+      {{source_log_module}}
+    </section>
+  </main>
+
+  <script src="assets/demo.js"></script>
+</body>
+</html>

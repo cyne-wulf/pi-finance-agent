@@ -1,13 +1,13 @@
 # Due Diligence Skill
 
-Use this skill to run a self-contained public-company diligence workflow for a Pi finance workshop. The default target is Cloudflare (`NET`). The workflow may ask lightweight preference or research-direction questions, but it must never require blocking setup such as local uploads, paid API keys, account signup, private data rooms, or attendee-owned files.
+Use this skill to run a self-contained public-company diligence workflow for a Pi finance workshop. The default target is Cloudflare (`NET`). The default deliverable is a polished visual HTML diligence artifact plus local assets, with the traditional memo embedded as one section. The workflow may ask lightweight preference or research-direction questions, but it must never require blocking setup such as local uploads, paid API keys, account signup, private data rooms, or attendee-owned files.
 
 ## Default Operating Rules
 
 - Load `.pi/demo-profile.md` before beginning analysis.
 - If the prompt does not specify a target, use Cloudflare (`NET`).
 - Use Internet-accessible sources only: public web pages, SEC filings, investor relations pages, public financial data, public market data, public macro data, and public PDFs reachable from the Internet.
-- Use `pi-ask-user` when a lightweight, non-technical preference question would improve the memo, such as target company, investor style, sector lens, risk appetite, memo emphasis, or desired depth.
+- Use `pi-ask-user` when a lightweight, non-technical preference question would improve the artifact, such as target company, investor style, sector lens, risk appetite, dashboard emphasis, or desired depth.
 - Do not request local document uploads, sample PDFs, local spreadsheets, paid API keys, account signup, private data rooms, attendee-owned files, or other blocking setup.
 - If the prompt explicitly asks for the Cloudflare demo, proceed with Cloudflare defaults and do not require answers before running.
 - If the user skips or ignores optional preference questions, fall back to `.pi/demo-profile.md`.
@@ -16,6 +16,8 @@ Use this skill to run a self-contained public-company diligence workflow for a P
 - Prefer primary sources for hard facts: SEC filings, investor relations, company docs, exchange/market data, and government data.
 - Use secondary sources for market framing, competitive context, and customer/adoption signals only when primary sources are insufficient.
 - Render at least one simple chart when public financial or market data is available.
+- Make Pi's work visible in the output: evidence plan, searches, fetches, SEC/MCP pulls, parsing, lane analysis, chart rendering, and synthesis.
+- Curate raw evidence excerpts and metrics. Do not dump full filings, long copyrighted passages, or large raw pages.
 
 ## Packages And Tools
 
@@ -52,24 +54,27 @@ Use this skill to run a self-contained public-company diligence workflow for a P
    - Free cash flow trend
    - Stock performance versus a relevant benchmark
    - Source coverage by diligence lane
-9. Produce a final memo using `templates/investment-memo.md`.
-10. Include:
-   - Recommendation
-   - Company snapshot
-   - Why now
-   - Market
-   - Product and differentiation
-   - Business model and traction
-   - Financials
-   - Competition
-   - Risks and red flags
-   - Open questions
-   - Next diligence requests
-   - Source log
+9. Produce an artifact folder such as `outputs/cloudflare-dd-demo/` containing:
+   - `index.html`, based on `templates/demo-page.html`
+   - `assets/styles.css`, based on `templates/demo-assets/styles.css`
+   - `assets/demo.js`, based on `templates/demo-assets/demo.js`
+   - Optional chart or image assets generated during the run
+10. Make the HTML page the primary deliverable and include:
+   - Hero verdict: company, ticker, recommendation, confidence, timestamp, and one-line thesis
+   - Pi work timeline: profile loaded, evidence plan, web search, SEC/MCP pulls, parsing, lane analysis, chart rendering, synthesis
+   - Evidence map: grouped public sources with source type, freshness, quality notes, and claims supported
+   - Raw-to-analysis cards: source snippet or metric, parsed fact, Pi interpretation, citation
+   - Financial dashboard: revenue, margin, cash-flow, and valuation charts when data is available
+   - Market, product, competition, and risk lanes with visual summaries and cited findings
+   - Risk heatmap and red flags
+   - Final memo section using `templates/investment-memo.md`
+   - Open questions and next diligence requests
+   - Source log appendix using `templates/source-log.md`
 11. End with suggested ways attendees can modify the agent after the demo:
    - Change `.pi/demo-profile.md`
    - Change the target company prompt
    - Add a diligence lane in `.pi/agents/`
+   - Modify `templates/demo-page.html` or `templates/demo-assets/styles.css`
    - Modify `templates/investment-memo.md`
    - Tighten source quality rules in `references/source-quality.md`
 
@@ -93,7 +98,7 @@ Allowed questions:
 - Investor style
 - Sector lens
 - Risk appetite
-- Memo emphasis
+- Artifact or dashboard emphasis
 - Desired depth or format
 - Non-technical preferences that help tailor the output
 
@@ -106,7 +111,7 @@ Disallowed requests:
 - Account signup
 - Private data rooms
 - Attendee-owned files
-- Long setup tasks before the memo can run
+- Long setup tasks before the artifact can run
 
 ## Output Rules
 
@@ -115,9 +120,11 @@ Disallowed requests:
 - Use citations for material claims.
 - Mark inferences clearly, for example: `Inference: ...`
 - Rank red flags by severity.
-- Keep the memo concise enough for a workshop readout, but include enough evidence to be credible.
+- Keep the page dense but readable for a workshop readout, with the memo concise enough to scan.
 - Do not invent exact financial figures. Use sourced figures or label approximations as such.
 - Include a source log table with source name, URL, type, date accessed, and purpose.
+- Prefer local CSS/JS assets over CDN dependencies.
+- Use `@walterra/pi-charts` output for charts when available, or simple inline SVG/HTML fallbacks when chart rendering is unavailable.
 
 ## References
 
