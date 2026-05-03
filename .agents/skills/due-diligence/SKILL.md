@@ -1,3 +1,7 @@
+---
+description: Run a self-contained public-company due diligence workflow that produces a polished visual HTML diligence artifact plus local assets, using public Internet sources and no blocking setup.
+---
+
 # Due Diligence Skill
 
 Use this skill to run a self-contained public-company diligence workflow for a Pi finance workshop. The default target is Cloudflare (`NET`). The default deliverable is a polished visual HTML diligence artifact plus local assets, with the traditional memo embedded as one section. The workflow may ask lightweight preference or research-direction questions, but it must never require blocking setup such as local uploads, paid API keys, account signup, private data rooms, or attendee-owned files.
