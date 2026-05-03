@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "publicfinance": {
+      "command": "npx",
+      "args": ["-y", "@leviai/publicfinance-mcp"],
+      "lifecycle": "lazy"
+    },
+    "sec-edgar": {
+      "command": "npx",
+      "args": ["-y", "mcp-edgar"],
+      "lifecycle": "lazy"
+    }
+  }
+}

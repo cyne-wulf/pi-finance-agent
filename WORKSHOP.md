@@ -1,0 +1,132 @@
+# 60-90 Minute Workshop Flow
+
+This workshop teaches attendees how to run and customize a Pi-powered due diligence agent. The baseline path requires no uploads, paid API keys, account signup, local files, or other blocking setup. Lightweight preference questions are allowed when they help attendees shape the memo.
+
+## Goals
+
+- Run a self-contained public-company diligence demo.
+- Inspect how the agent gathered public evidence.
+- Understand the role of skills, agents, templates, memory, and MCP tools.
+- Customize the investor profile or target company after the baseline demo.
+
+## 1. Clone And Run The Repo
+
+```bash
+git clone https://github.com/Cyne-wulf/pi-finance-agent
+cd pi-finance-agent
+pi
+```
+
+Explain that the repo is configured locally for Pi through:
+
+- `.pi/settings.json`
+- `.mcp.json`
+- `.agents/skills/due-diligence/SKILL.md`
+- `.pi/demo-profile.md`
+
+## 2. Run The Cloudflare Demo
+
+Prompt:
+
+```text
+Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
+```
+
+Expected result:
+
+- A sourced investment memo for Cloudflare (`NET`)
+- Red flags
+- Open questions
+- Next diligence requests
+- Source log
+- At least one chart when public financial or market data is available
+
+The agent should not require attendee preparation. It may ask optional preference questions, but it must proceed from defaults if no extra input is provided.
+
+## 3. Inspect The Memo And Source Log
+
+Discuss:
+
+- Which claims came from SEC filings
+- Which claims came from investor relations or product pages
+- Which claims were inferences
+- Which sources were highest quality
+- Which evidence gaps remain
+
+Use `.agents/skills/due-diligence/references/source-quality.md` to explain the source hierarchy.
+
+## 4. Discuss Public Evidence Gathering
+
+Show how the workflow uses:
+
+- `pi-web-access` for public web evidence and cited source gathering
+- `pi-ask-user` for lightweight preference capture and input-data prompts
+- `pi-mcp-adapter` for lazy finance MCP access
+- `publicfinance` for filings, XBRL facts, Treasury rates, BLS data, and macro snapshots
+- `sec-edgar` for filing discovery, section extraction, company facts, insider transactions, and filing search
+- `@walterra/pi-charts` for simple charts
+- `pi-multiagent` for optional diligence lanes
+
+No step requires local file uploads, local spreadsheets, sample PDFs, paid API keys, account signup, private data rooms, or attendee-owned files.
+
+## 5. Modify The Investor Profile
+
+Open `.pi/demo-profile.md` and change the style. Example:
+
+```markdown
+Investment lens:
+- Early-stage AI infrastructure investor
+- Values developer adoption, usage intensity, technical moat, and credible monetization
+- Skeptical of undifferentiated model-wrapper claims
+```
+
+Rerun:
+
+```text
+Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
+```
+
+Discuss how the memo emphasis changed.
+
+## 6. Modify The Target Company
+
+Prompt:
+
+```text
+Run the same self-contained diligence workflow for Datadog (`DDOG`). Do not require uploads, API keys, account signup, private data rooms, or local files.
+```
+
+Discuss what changed in:
+
+- Market framing
+- Product differentiation
+- Financial profile
+- Competition
+- Red flags
+
+## 7. Optional Extension
+
+Pick one:
+
+- Add a new diligence lane in `.pi/agents/`
+- Add a new memo section in `templates/investment-memo.md`
+- Tighten evidence rules in `.agents/skills/due-diligence/references/source-quality.md`
+- Add a sector-specific rubric in `.agents/skills/due-diligence/references/`
+
+Recommended lane ideas:
+
+- `dd-customer.md` for customer proof and case-study analysis
+- `dd-security.md` for cybersecurity incident and trust posture
+- `dd-ai-infra.md` for AI infrastructure adjacency
+
+## Wrap-Up
+
+Close by reinforcing the core pattern:
+
+1. Encode default assumptions.
+2. Ask only useful, lightweight preference questions.
+3. Make evidence gathering explicit.
+4. Prefer public primary sources.
+5. Separate facts from inferences.
+6. Make the output auditable with citations and source logs.
+7. Customize the agent through plain Markdown.

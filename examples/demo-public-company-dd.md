@@ -1,0 +1,1 @@
+Use the due-diligence skill to run a self-contained public-company diligence memo on the target I provide in the prompt. If no target is provided, use Cloudflare (`NET`). You may ask lightweight preference questions, but do not require uploads, API keys, account signup, private data rooms, or local files.

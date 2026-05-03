@@ -1,0 +1,20 @@
+{
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-ask-user",
+    "npm:pi-mcp-adapter",
+    "npm:pi-memctx",
+    "npm:@walterra/pi-charts",
+    "npm:pi-multiagent"
+  ],
+  "profile": ".pi/demo-profile.md",
+  "defaultSkill": "due-diligence",
+  "demo": {
+    "defaultTarget": {
+      "company": "Cloudflare",
+      "ticker": "NET"
+    },
+    "inputPolicy": "no-blocking-setup-questions",
+    "dataPolicy": "internet-public-sources-only"
+  }
+}
