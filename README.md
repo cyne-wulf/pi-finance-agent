@@ -1,4 +1,4 @@
-# Pi Finance Due Diligence Agent
+# FT1 Pi Finance Agent
 
 This is a clone-and-run GitHub template repo for a Pi-powered public-company due diligence demo. The default workflow researches Cloudflare (`NET`) and produces a polished visual HTML diligence artifact using Internet-accessible public data only. The page shows both the final investment judgment and the work Pi performed to reach it.
 
@@ -7,8 +7,8 @@ The demo is frictionless: attendees can run the default Cloudflare prompt immedi
 ## Quick Start
 
 ```bash
-git clone https://github.com/Cyne-wulf/pi-finance-agent
-cd pi-finance-agent
+git clone https://github.com/cyne-wulf/FT1-Pi-Finance-Agent
+cd FT1-Pi-Finance-Agent
 pi
 ```
 

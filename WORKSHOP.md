@@ -1,4 +1,4 @@
-# 60-90 Minute Workshop Flow
+# FT1 Pi Finance Agent Workshop Flow
 
 This workshop teaches attendees how to run and customize a Pi-powered due diligence agent. The baseline path requires no uploads, paid API keys, account signup, local files, or other blocking setup. Lightweight preference questions are allowed when they help attendees shape the visual diligence artifact.
 
@@ -12,8 +12,8 @@ This workshop teaches attendees how to run and customize a Pi-powered due dilige
 ## 1. Clone And Run The Repo
 
 ```bash
-git clone https://github.com/Cyne-wulf/pi-finance-agent
-cd pi-finance-agent
+git clone https://github.com/cyne-wulf/FT1-Pi-Finance-Agent
+cd FT1-Pi-Finance-Agent
 pi
 ```
 
